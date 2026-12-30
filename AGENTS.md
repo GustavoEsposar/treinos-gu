@@ -31,4 +31,3 @@ public/
   app.js          # dados (TREINOS) + lógica vanilla JS
   thumbs/         # miniaturas dos exercícios; nome = hash do conteúdo (cache imutável)
 ```
-

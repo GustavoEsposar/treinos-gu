@@ -1,7 +1,7 @@
   :root{--navy:#26344b;--blue:#0a84e8;--green:#1fc46d;--bg:#f2f4f7;--card:#fff;--ink:#1d1d1f}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#d9dde3}
-  body{font-feature-settings:"calt" 0,"liga" 0;font-family:"Nunito Sans",-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+  body{font-feature-settings:"calt" 0,"liga" 0;font-family:var(--font-nunito),-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
   .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column}
   header.top{background:var(--navy);padding:22px 20px 18px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:5}
   .logo{display:flex;align-items:center;gap:10px;color:#fff}
@@ -26,7 +26,7 @@
   .wk small{display:block;font-size:12px;font-weight:600;color:#16a35a}
   .wk.ok span{text-decoration:line-through;color:#6b7280}
   .hero{background:var(--blue);padding:20px 24px 22px;text-align:center}
-  .start{display:block;width:100%;max-width:360px;margin:0 auto;background:var(--green);color:#fff;border:0;border-radius:6px;padding:11px;font:400 19px "Nunito Sans",sans-serif;letter-spacing:.5px;cursor:pointer}
+  .start{display:block;width:100%;max-width:360px;margin:0 auto;background:var(--green);color:#fff;border:0;border-radius:6px;padding:11px;font:400 19px var(--font-nunito),sans-serif;letter-spacing:.5px;cursor:pointer}
   .start.on{background:#e8a317}
   .hero p{color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;margin-top:14px}
   main{flex:1;padding:14px 10px 96px;display:flex;flex-direction:column;gap:12px}
@@ -45,6 +45,6 @@
   .empty{background:var(--card);border-radius:12px;padding:40px 24px;text-align:center;color:#6b7280;font-size:14px;line-height:1.5}
   .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
   footer.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--navy);display:flex;justify-content:space-around;padding:12px 0 16px;z-index:5}
-  footer.bar button{flex:1;background:none;border:0;color:#8e9bb2;font:600 12px "Nunito Sans",sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:0}
+  footer.bar button{flex:1;background:none;border:0;color:#8e9bb2;font:600 12px var(--font-nunito),sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:0}
   footer.bar button svg{width:28px;height:24px}
   footer.bar button[aria-selected="true"]{color:#fff;font-weight:800}

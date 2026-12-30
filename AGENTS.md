@@ -15,10 +15,10 @@ A evolução será gradual e orientada a planejamento: cada etapa é discutida e
 ## Stack
 
 - **Next.js 16.2.12** com App Router (migrado do HTML estático)
-- **React 19** — apenas como camada de rendering; sem estado React
+- **React 19** — apenas como camada de rendering; sem estado R
 - **Vanilla JS** em `public/app.js` — toda a lógica de DOM e os dados (`TREINOS`, `FASES`, `TITULOS`)
 - **CSS** em `app/globals.css` — mobile-first, max-width 480px
-- Fonte: Nunito Sans (Google Fonts)
+- Fonte: Nunito Sans (via `next/font`, servida pelo próprio site)
 
 ## Estrutura de arquivos relevantes
 
@@ -28,6 +28,7 @@ app/
   page.tsx        # HTML estático + <Script src="/app.js" strategy="afterInteractive">
   globals.css     # todo o CSS do app
 public/
-  app.js          # dados (TREINOS ~550KB de base64) + lógica vanilla JS
+  app.js          # dados (TREINOS) + lógica vanilla JS
+  thumbs/         # miniaturas dos exercícios; nome = hash do conteúdo (cache imutável)
 ```
 

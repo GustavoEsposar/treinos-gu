@@ -54,8 +54,8 @@ const FASES = [
 ];
 const KEY = 'mfit-cronograma-2026-12-21';
 let feitos = {};
-try { feitos = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
-const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(feitos)); } catch(e) {} };
+try { feitos = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(feitos)); } catch {} };
 const heroTreino = document.getElementById('hero').innerHTML;
 const cal = document.getElementById('cal');
 cal.onclick = () => { location.hash = 'cronograma'; };

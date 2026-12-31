@@ -16,7 +16,7 @@ export async function GET() {
     // pg_stat_database é legível por qualquer usuário e conta as conexões de todos os bancos
     const [database] = await query<DatabaseStatus>(`
       SELECT
-        '18.0' AS version,
+        split_part(current_setting('server_version'), ' ', 1) AS version,
         current_setting('max_connections')::int AS max_connections,
         (SELECT sum(numbackends)::int FROM pg_stat_database) AS open_connections
     `)

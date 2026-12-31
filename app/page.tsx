@@ -1,6 +1,10 @@
+import { notFound } from 'next/navigation'
 import Script from 'next/script'
 
 export default function Page() {
+  // quebra proposital para testar o CI: a home passa a responder 404
+  notFound()
+
   return (
     <>
       <div className="app" id="app">

@@ -30,3 +30,7 @@ test('GET /api/v1/status retorna a data atual e os dados do banco', async () => 
   expect(body.database.open_connections).toBeGreaterThanOrEqual(2)
   expect(body.database.open_connections).toBeLessThanOrEqual(body.database.max_connections)
 })
+
+test('GET /api/v1/status responde (sem expect, de propósito)', async () => {
+  await fetch(url)
+})

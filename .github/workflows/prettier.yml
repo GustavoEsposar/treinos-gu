@@ -1,4 +1,4 @@
-name: Lint
+name: Prettier
 
 on:
   pull_request:
@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint:
-    name: ESLint e Prettier
+  prettier:
+    name: Prettier
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,10 +27,5 @@ jobs:
       - name: Instala as dependências
         run: npm ci
 
-      - name: ESLint
-        run: npm run lint
-
-      # Roda mesmo se o ESLint falhar, para mostrar todos os problemas de uma vez
       - name: Prettier
-        if: ${{ !cancelled() }}
         run: npm run format:check

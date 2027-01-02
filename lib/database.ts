@@ -4,13 +4,22 @@ let pool: Pool | undefined
 
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]', '::1']
 
+// o erro original do `new URL` traz o valor inteiro, com a senha, e iria parar no log
+function parseDatabaseUrl(value: string) {
+  try {
+    return new URL(value)
+  } catch {
+    throw new Error('A DATABASE_URL não é uma URL válida (confira aspas e espaços sobrando)')
+  }
+}
+
 // fora da máquina local a conexão usa SSL e valida o certificado do servidor
 function getConnectionConfig(): PoolConfig {
   const { DATABASE_URL, POSTGRES_HOST, POSTGRES_PORT } = process.env
   const { POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB } = process.env
 
   if (DATABASE_URL) {
-    const url = new URL(DATABASE_URL)
+    const url = parseDatabaseUrl(DATABASE_URL)
     const sslMode = url.searchParams.get('sslmode')
     // o pg já trata estes modos como verify-full e avisa que isso vai mudar
     const isAlias = ['prefer', 'require', 'verify-ca'].includes(sslMode ?? '')

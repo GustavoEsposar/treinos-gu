@@ -14,7 +14,7 @@ const next = 'node_modules/next/dist/bin/next'
 // o Vitest define NODE_ENV=test, mas build e start precisam rodar como em produção
 const env: NodeJS.ProcessEnv = { ...process.env, NODE_ENV: 'production' }
 
-async function freePort() {
+export async function freePort() {
   const server = createServer().listen(0, '127.0.0.1')
   await once(server, 'listening')
   const { port } = server.address() as AddressInfo
